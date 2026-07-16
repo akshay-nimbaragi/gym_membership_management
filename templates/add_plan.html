@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Add Plan | GymPro{% endblock %}
+{% block content %}
+<div class="section-box">
+    <h2>Add new plan</h2>
+    <form method="post" class="form-grid">
+        <label>Plan name</label>
+        <input type="text" name="name" required />
+        <label>Duration</label>
+        <input type="text" name="duration" required placeholder="e.g. 1 month, 3 months" />
+        <label>Price</label>
+        <input type="number" name="price" step="0.01" required />
+        <input type="submit" value="Save Plan" class="button" />
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}Member Dashboard | GymPro{% endblock %}
+{% block content %}
+<div class="dashboard-grid">
+    <div class="card metric-card">
+        <h3>Active memberships</h3>
+        <strong>{{ joined_gyms|length }}</strong>
+    </div>
+    <div class="card metric-card">
+        <h3>Current coach</h3>
+        <strong>{{ coach.name if coach else 'None' }}</strong>
+    </div>
+    
+</div>
+
+<div class="section-box" style="margin-top:1.5rem;">
+    <h2>Current membership</h2>
+    {% if membership %}
+        <p><strong>Plan:</strong> {{ membership.plan_name }}</p>
+        <p><strong>Status:</strong> {{ membership.status }}</p>
+        <p><strong>Ends:</strong> {{ membership.end_date }}</p>
+    {% else %}
+        <p>You do not have an active membership yet. Browse gyms and sign up.</p>
+    {% endif %}
+</div>
+
+{% if membership and (membership.status == 'active' or membership.status == 'accepted' or membership.payment_status == 'paid') %}
+<div class="section-box" style="margin-top:1.5rem;">
+    <h2>Add or change coach</h2>
+    <p>Select a coach from your registered gym and pay the coaching fee to get started.</p>
+    <div class="coach-grid">
+        {% for gym in joined_gyms %}
+        <div style="margin-bottom:2rem;">
+            <h3>{{ gym.name }} coaches</h3>
+            <div class="table-card">
+                <table>
+                    <thead><tr><th>Coach</th><th>Specialization</th><th>Fee</th><th>Action</th></tr></thead>
+                    <tbody>
+                        {% set gym_coaches = gym_coaches_map.get(gym.id, []) %}
+                        {% for gc in gym_coaches %}
+                        <tr>
+                            <td>{{ gc.name }}</td>
+                            <td>{{ gc.specialization }}</td>
+                            <td>${{ '%.2f'|format(gc.fee) }}</td>
+                            <td>
+                                {% if coach and coach.id == gc.id %}
+                                    <span class="status-badge">Selected</span>
+                                {% else %}
+                                    <form method="POST" action="{{ url_for('add_coach_payment', gym_id=gym.id, coach_id=gc.id) }}" style="display:inline;">
+                                        <button type="submit" class="button">Add coach</button>
+                                    </form>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr><td colspan="4">No coaches available.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<div class="section-box" style="margin-top:1.5rem;">
+    <h2>Available gyms</h2>
+    <div class="coach-grid">
+        {% for gym in gyms %}
+        <div class="coach-card">
+            <div class="coach-card-content">
+                <h3>{{ gym.name }}</h3>
+                <p>{{ gym.address }}</p>
+                <p>{{ gym.description }}</p>
+                <a class="button" href="{{ url_for('view_gym', gym_id=gym.id) }}">View details</a>
+            </div>
+        </div>
+        {% else %}
+        <div class="card"><p>No gyms available.</p></div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

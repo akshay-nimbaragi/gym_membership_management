@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Login | GymPro{% endblock %}
+{% block content %}
+<div class="section-box">
+    <h2>Welcome back</h2>
+    <p>Login to manage your gym or attendance.</p>
+    <form method="post" onsubmit="return validateAuthForm(this);">
+        <div class="form-grid">
+            <label>Email</label>
+            <input type="email" name="email" required placeholder="admin@gmail.com" />
+            <label>Password</label>
+            <div class="password-field">
+                <input type="password" id="loginPassword" name="password" required placeholder="******" />
+                <button type="button" class="toggle-password" onclick="togglePasswordVisibility('loginPassword', this)">Show</button>
+            </div>
+            <input type="submit" value="Login" class="button" />
+        </div>
+    </form>
+    <p>New here? <a href="{{ url_for('signup') }}">Create an account</a></p>
+</div>
+{% endblock %}

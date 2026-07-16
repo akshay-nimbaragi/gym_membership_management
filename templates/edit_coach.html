@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Edit Coach | GymPro{% endblock %}
+{% block content %}
+<div class="section-box">
+    <h2>Edit coach</h2>
+    <form method="post" class="form-grid">
+        <label>Name</label>
+        <input type="text" name="name" value="{{ coach.name }}" required />
+        <label>Specialization</label>
+        <input type="text" name="specialization" value="{{ coach.specialization }}" required />
+        <label>Experience (years)</label>
+        <input type="number" name="experience" value="{{ coach.experience }}" required min="0" />
+        <label>Fee</label>
+        <input type="number" name="fee" value="{{ coach.fee }}" step="0.01" required />
+        <label>Availability</label>
+        <input type="text" name="availability" value="{{ coach.availability }}" required />
+        <label>Bio</label>
+        <textarea name="bio" required>{{ coach.bio }}</textarea>
+        <input type="submit" value="Update Coach" class="button" />
+    </form>
+</div>
+{% endblock %}

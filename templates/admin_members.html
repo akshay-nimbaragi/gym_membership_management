@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Members | GymPro{% endblock %}
+{% block content %}
+<div class="section-box">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1rem;">
+        <div>
+            <h2>Member approvals</h2>
+            <p>Review and approve pending gym registrations.</p>
+        </div>
+    </div>
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Plan</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for member in members %}
+                <tr>
+                    <td>{{ member.name }}</td>
+                    <td>{{ member.email }}</td>
+                    <td>{{ member.plan_name }}</td>
+                    <td>{{ member.payment_status }}</td>
+                    <td>{{ member.status }}</td>
+                    <td>
+                        {% if member.status == 'pending' %}
+                        <a class="button" href="{{ url_for('accept_member', member_id=member.id) }}">Accept</a>
+                        <a class="button" href="{{ url_for('deny_member', member_id=member.id) }}">Deny</a>
+                        {% else %}
+                        <span class="status-badge">{{ member.status.title() }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6">No members found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

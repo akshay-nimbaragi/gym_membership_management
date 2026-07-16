@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Payment | GymPro{% endblock %}
+{% block content %}
+<div class="section-box">
+    <h2>Complete your payment</h2>
+    {% if payment_type == 'coach' %}
+        <p>Please confirm payment for <strong>{{ description }}</strong>.</p>
+    {% else %}
+        <p>Please confirm payment for <strong>{{ plan.name }}</strong> at <strong>{{ gym.name }}</strong>.</p>
+        {% if coach %}
+            <p><strong>Coach:</strong> {{ coach.name }} (₹{{ '%.2f'|format(coach.fee) }})</p>
+        {% endif %}
+    {% endif %}
+    <p><strong>Amount:</strong> ₹{{ '%.2f'|format(amount / 100) }}</p>
+    
+    <form id="paymentForm" method="post" action="{% if payment_type == 'coach' %}{{ url_for('coach_payment_success') }}{% else %}{{ url_for('payment_success') }}{% endif %}">
+        <input type="hidden" name="razorpay_payment_id" id="razorpay_payment_id" />
+        <input type="hidden" name="razorpay_order_id" id="razorpay_order_id" />
+        <input type="hidden" name="razorpay_signature" id="razorpay_signature" />
+        <button type="button" class="button" id="payButton">Pay ₹{{ '%.2f'|format(amount / 100) }}</button>
+    </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+    const options = {
+        key: '{{ key_id }}',
+        amount: '{{ amount }}',
+        currency: 'INR',
+        name: '{{ description }}',
+        description: '{{ description }}',
+        order_id: '{{ order_id }}',
+        handler: function(response) {
+            document.getElementById('razorpay_payment_id').value = response.razorpay_payment_id;
+            document.getElementById('razorpay_order_id').value = response.razorpay_order_id;
+            document.getElementById('razorpay_signature').value = response.razorpay_signature;
+            document.getElementById('paymentForm').submit();
+        },
+        prefill: {
+            name: '{{ session.name }}',
+            email: '{{ session.email }}'
+        },
+        theme: {
+            color: '#4b7bec'
+        }
+    };
+    const rzp = new Razorpay(options);
+    document.getElementById('payButton').addEventListener('click', function(e) {
+        e.preventDefault();
+        rzp.open();
+    });
+</script>
+{% endblock %}
+

@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up | GymPro{% endblock %}
+{% block content %}
+<div class="section-box">
+    <h2>Create your account</h2>
+    <p>Start using GymPro with a member or admin account.</p>
+    <form method="post" onsubmit="return validateAuthForm(this);">
+        <div class="form-grid">
+            <label>Name</label>
+            <input type="text" name="name" required placeholder="Jane Doe" />
+            <label>Email</label>
+            <input type="email" name="email" required placeholder="you@gmail.com" />
+            <label>Phone</label>
+            <input type="tel" name="phone" required placeholder="1234567890" />
+            <label>Gender</label>
+            <select name="gender" required>
+                <option value="">Select gender</option>
+                <option>Female</option>
+                <option>Male</option>
+                <option>Other</option>
+            </select>
+            <label>Password</label>
+            <div class="password-field">
+                <input type="password" id="signupPassword" name="password" required placeholder="******" />
+                <button type="button" class="toggle-password" onclick="togglePasswordVisibility('signupPassword', this)">Show</button>
+            </div>
+            <label>Role</label>
+            <select name="role" required>
+                <option value="member">Member</option>
+                <option value="admin">Admin</option>
+            </select>
+            <input type="submit" value="Create account" class="button" />
+        </div>
+    </form>
+    <p>Already registered? <a href="{{ url_for('login') }}">Login here</a></p>
+</div>
+{% endblock %}

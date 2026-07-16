@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Find a Coach | GymPro{% endblock %}
+{% block content %}
+<div class="section-box">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1rem;">
+        <div>
+            <h2>Choose a coach</h2>
+            <p>Filter coaches by specialization and select a personal trainer.</p>
+        </div>
+        <form method="get" style="display:flex; gap:0.75rem; align-items:center;">
+            <select name="specialization">
+                <option value="">All specializations</option>
+                {% for specialization in specializations %}
+                    <option value="{{ specialization }}" {% if filter_specialization == specialization %}selected{% endif %}>{{ specialization }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="button">Filter</button>
+        </form>
+    </div>
+    <div class="coach-grid">
+        {% for coach in coaches %}
+        <div class="coach-card">
+            {% if coach.photo_url %}
+            <img src="{{ coach.photo_url }}" alt="{{ coach.name }}" />
+            {% endif %}
+            <div class="coach-card-content">
+                <h3>{{ coach.name }}</h3>
+                <p>{{ coach.specialization }}</p>
+                <p>{{ coach.bio }}</p>
+                <p><strong>Fee:</strong> ${{ '%.2f'|format(coach['fee'] or 0.0) }}</p>
+                <p><strong>Gym:</strong> {{ coach['gym_name'] }}</p>
+                {% if selected_coach and selected_coach.id == coach.id %}
+                    <span class="status-badge">Selected</span>
+                {% else %}
+                    <a class="button" href="{{ url_for('select_coach', coach_id=coach.id) }}">Select coach</a>
+                {% endif %}
+            </div>
+        </div>
+        {% else %}
+        <div class="card"><p>No coaches found.</p></div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

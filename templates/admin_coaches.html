@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Coaches | GymPro{% endblock %}
+{% block content %}
+<div class="section-box">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1rem;">
+        <div>
+            <h2>Coach Roster</h2>
+            <p>Manage coaches available at your gym.</p>
+        </div>
+        <a class="button" href="{{ url_for('add_coach') }}">Add Coach</a>
+    </div>
+    <div class="coach-grid">
+        {% for coach in coaches %}
+        <div class="coach-card">
+            <div class="coach-card-content">
+                <h3>{{ coach.name }}</h3>
+                <p>{{ coach.specialization }} · {{ coach.experience }} years</p>
+                <p>{{ coach.bio }}</p>
+                <p><strong>Fee:</strong> ${{ '%.2f'|format(coach['fee']) }}</p>
+                <p><strong>Availability:</strong> {{ coach['availability'] }}</p>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.75rem;">
+                    <a class="button" href="{{ url_for('edit_coach', coach_id=coach.id) }}">Edit</a>
+                    <a class="button" href="{{ url_for('delete_coach', coach_id=coach.id) }}">Delete</a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="card">
+            <p>No coaches added yet.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

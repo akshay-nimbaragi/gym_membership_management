@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Manage Plans | GymPro{% endblock %}
+{% block content %}
+<div class="section-box">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1rem;">
+        <div>
+            <h2>Membership Plans</h2>
+            <p>Manage pricing and duration options for gym members.</p>
+        </div>
+        <a class="button" href="{{ url_for('add_plan') }}">Add New Plan</a>
+    </div>
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Duration</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for plan in plans %}
+                <tr>
+                    <td>{{ plan.name }}</td>
+                    <td>{{ plan.duration }}</td>
+                    <td>${{ '%.2f'|format(plan.price) }}</td>
+                    <td>
+                        <a class="button" href="{{ url_for('edit_plan', plan_id=plan.id) }}">Edit</a>
+                        <a class="button" href="{{ url_for('delete_plan', plan_id=plan.id) }}">Delete</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="4">No plans yet. Add one to get started.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

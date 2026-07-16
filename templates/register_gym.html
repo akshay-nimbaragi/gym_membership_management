@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Register Gym | GymPro{% endblock %}
+{% block content %}
+<div class="section-box">
+    <h2>Register your gym</h2>
+    <form method="post" class="form-grid">
+        <label>Gym name</label>
+        <input type="text" name="name" required />
+        <label>Address</label>
+        <input type="text" name="address" required />
+        <label>Contact email or phone</label>
+        <input type="text" name="contact" required />
+        <label>Description</label>
+        <textarea name="description" required></textarea>
+        <input type="submit" value="Register Gym" class="button" />
+    </form>
+</div>
+{% endblock %}

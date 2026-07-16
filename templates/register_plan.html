@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Register Plan | GymPro{% endblock %}
+{% block content %}
+<div class="section-box">
+    <h2>Confirm registration</h2>
+    {% if existing %}
+        <p>You already have a membership request or plan for this gym.</p>
+        <a class="button" href="{{ url_for('member_dashboard') }}">Back to dashboard</a>
+    {% else %}
+        <p>You are registering for <strong>{{ plan.name }}</strong> at <strong>{{ gym.name }}</strong>.</p>
+        <p>Duration: {{ plan.duration }}</p>
+        <p>Plan price: ${{ '%.2f'|format(plan.price) }}</p>
+        <form method="post" action="{{ url_for('pay_for_membership', gym_id=gym.id, plan_id=plan.id) }}">
+            {% if coaches %}
+            <div class="form-group">
+                <label for="coach_id">Choose a coach (optional)</label>
+                <select name="coach_id" id="coach_id">
+                    <option value="">No coach</option>
+                    {% for coach in coaches %}
+                        <option value="{{ coach.id }}">{{ coach.name }} - ${{ '%.2f'|format(coach.fee) }} / {{ coach.specialization }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {% endif %}
+            <button type="submit" class="button">Proceed to payment</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}

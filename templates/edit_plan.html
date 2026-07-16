@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Edit Plan | GymPro{% endblock %}
+{% block content %}
+<div class="section-box">
+    <h2>Edit plan</h2>
+    <form method="post" class="form-grid">
+        <label>Plan name</label>
+        <input type="text" name="name" value="{{ plan.name }}" required />
+        <label>Duration</label>
+        <input type="text" name="duration" value="{{ plan.duration }}" required />
+        <label>Price</label>
+        <input type="number" name="price" step="0.01" value="{{ plan.price }}" required />
+        <input type="submit" value="Update Plan" class="button" />
+    </form>
+</div>
+{% endblock %}

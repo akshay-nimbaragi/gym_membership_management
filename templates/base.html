@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}GymPro SaaS{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-mark">GP</div>
+                <div>
+                    <h1>GymPro</h1>
+                    <p>Fitness SaaS</p>
+                </div>
+            </div>
+            {% if session.user_id %}
+                <nav class="sidebar-nav">
+                    <a href="{{ url_for('home') }}">Dashboard</a>
+                    {% if session.role == 'admin' %}
+                        <a href="{{ url_for('admin_dashboard') }}">Overview</a>
+                        <a href="{{ url_for('admin_plans') }}">Plans</a>
+                        <a href="{{ url_for('admin_coaches') }}">Coaches</a>
+                        <a href="{{ url_for('admin_members') }}">Members</a>
+                    {% else %}
+                        <a href="{{ url_for('member_dashboard') }}">Overview</a>
+                    {% endif %}
+                </nav>
+            {% endif %}
+        </aside>
+
+        <div class="main-panel">
+            <header class="topbar">
+                <div class="topbar-title">
+                {% if request.endpoint != 'login' %}
+                    <button class="back-button" type="button" onclick="window.history.back()">Back</button>
+                {% endif %}
+                <span>{% block page_title %}GymPro Dashboard{% endblock %}</span>
+            </div>
+                <div class="topbar-actions">
+                    {% if session.user_id %}
+                        <div class="profile-menu">
+                            <button id="profileButton" class="profile-button" type="button" onclick="toggleProfileMenu()">
+                                {{ session.name[0]|upper }}
+                            </button>
+                            <div id="profileDropdown" class="profile-dropdown">
+                                <strong>{{ session.name }}</strong>
+                                <span>{{ session.email }}</span>
+                                <span>{{ session.role.title() }}</span>
+                                <a href="{{ url_for('logout') }}" class="profile-logout">Logout</a>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </header>
+
+            <main class="page-content">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="alerts-row">
+                            {% for category, message in messages %}
+                                <div class="alert {{ category }}">{{ message }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+
+                {% block content %}{% endblock %}
+            </main>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+    <script>
+        function validateAuthForm(form) {
+            const email = form.querySelector('[name="email"]');
+            const phone = form.querySelector('[name="phone"]');
+            const password = form.querySelector('[name="password"]');
+
+            if (email && !/^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(email.value)) {
+                alert('Email must be a valid @gmail.com address.');
+                email.focus();
+                return false;
+            }
+
+            if (phone && !/^[0-9]{10}$/.test(phone.value)) {
+                alert('Phone number must be exactly 10 digits.');
+                phone.focus();
+                return false;
+            }
+
+            if (password && password.value.length < 6) {
+                alert('Password must be at least 6 characters.');
+                password.focus();
+                return false;
+            }
+
+            return true;
+        }
+
+        function togglePasswordVisibility(fieldId, button) {
+            const input = document.getElementById(fieldId);
+            if (!input) return;
+            if (input.type === 'password') {
+                input.type = 'text';
+                button.textContent = 'Hide';
+            } else {
+                input.type = 'password';
+                button.textContent = 'Show';
+            }
+        }
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

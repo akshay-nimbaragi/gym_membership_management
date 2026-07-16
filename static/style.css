@@ -1,0 +1,470 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    color-scheme: dark;
+    --bg: #0f1219;
+    --surface: #161b26;
+    --surface-strong: #1f2636;
+    --text: #f8fafc;
+    --text-muted: #a5b4fc;
+    --accent: #ff6b3d;
+    --accent-soft: rgba(255, 107, 61, 0.12);
+    --border: rgba(255, 255, 255, 0.08);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top left, rgba(255, 107, 61, 0.12), transparent 30%),
+                linear-gradient(180deg, #0b0f16 0%, #111720 100%);
+    color: var(--text);
+}
+
+body.light-mode {
+    color-scheme: light;
+    --bg: #f7fafc;
+    --surface: #ffffff;
+    --surface-strong: #f1f5f9;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --accent: #ff6b3d;
+    --accent-soft: rgba(255, 107, 61, 0.15);
+    --border: rgba(15, 23, 42, 0.1);
+    background: #f8fafc;
+}
+
+body, button, input, textarea, select {
+    font: inherit;
+}
+
+.app-shell {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+}
+
+.sidebar {
+    background: rgba(16, 23, 38, 0.98);
+    border-right: 1px solid var(--border);
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.brand-mark {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--accent);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 800;
+}
+
+.sidebar h1,
+.sidebar p {
+    margin: 0;
+}
+
+.sidebar-nav {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.sidebar-nav a {
+    display: block;
+    color: var(--text);
+    text-decoration: none;
+    padding: 0.95rem 1.1rem;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid transparent;
+    transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.sidebar-nav a:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 107, 61, 0.18);
+}
+
+.main-panel {
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.3rem 1.8rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(12, 18, 33, 0.95);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.topbar-title span {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.icon-btn,
+.button,
+button,
+a.button,
+input[type="submit"] {
+    border: none;
+    border-radius: 999px;
+    padding: 0.85rem 1.3rem;
+    background: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    transition: transform 180ms ease, filter 180ms ease;
+}
+
+.icon-btn:hover,
+.button:hover,
+button:hover,
+a.button:hover,
+input[type="submit"]:hover {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+}
+
+.profile-menu {
+    position: relative;
+}
+
+.profile-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.profile-dropdown {
+    position: absolute;
+    right: 0;
+    top: 54px;
+    width: 220px;
+    padding: 1rem;
+    border-radius: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.18);
+    display: none;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.profile-dropdown.active {
+    display: flex;
+}
+
+.profile-dropdown strong {
+    display: block;
+    font-size: 0.95rem;
+}
+
+.profile-dropdown span {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.profile-logout {
+    display: inline-flex;
+    justify-content: center;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 107, 61, 0.12);
+    color: var(--accent);
+    border-radius: 999px;
+    text-decoration: none;
+}
+
+.page-content {
+    padding: 2rem;
+    min-height: calc(100vh - 88px);
+}
+
+.alerts-row {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.alert {
+    padding: 1rem 1.2rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text);
+}
+
+.alert.success {
+    background: rgba(22, 163, 74, 0.12);
+    border-color: rgba(22, 163, 74, 0.24);
+}
+
+.alert.error {
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.24);
+}
+
+h1, h2, h3, h4 {
+    margin: 0;
+    color: var(--text);
+}
+
+h2 {
+    font-size: clamp(1.8rem, 2.4vw, 2.4rem);
+    margin-bottom: 1rem;
+}
+
+.section-grid,
+.dashboard-grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.dashboard-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.card,
+.section-box,
+.table-card {
+    border-radius: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.12);
+}
+
+.card h3,
+.section-box h3 {
+    margin-bottom: 0.9rem;
+}
+
+.metric-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.metric-card strong {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+button.back-button,
+button.btn-secondary,
+a.button,
+input[type="submit"],
+select,
+input,
+textarea {
+    font: inherit;
+}
+
+button.back-button {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+button.back-button:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.form-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 0.95rem 1rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface-strong);
+    color: var(--text);
+}
+
+.password-field {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.password-field input {
+    flex: 1;
+}
+
+.toggle-password {
+    min-width: 4.5rem;
+    padding: 0.95rem 1rem;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface-strong);
+    color: var(--text);
+    cursor: pointer;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(255, 107, 61, 0.12);
+}
+
+textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+button,
+a.button,
+input[type="submit"] {
+    background: var(--accent);
+    color: #fff;
+}
+
+.table-card table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--text);
+}
+
+.table-card th,
+.table-card td {
+    padding: 1rem 1rem;
+    text-align: left;
+}
+
+.table-card th {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.table-card tbody tr {
+    border-top: 1px solid var(--border);
+}
+
+.table-card tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.profile-banner,
+.qr-panel,
+.coach-grid,
+.coach-card,
+.attendance-card {
+    display: grid;
+    gap: 1rem;
+}
+
+.coach-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.coach-card {
+    border: 1px solid var(--border);
+}
+
+.coach-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 18px 18px 0 0;
+}
+
+.coach-card-content {
+    padding: 1rem;
+}
+
+.qr-panel {
+    align-items: center;
+}
+
+.qr-panel img {
+    max-width: 280px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+}
+
+.qr-actions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.85rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 1140px) {
+    .app-shell {
+        grid-template-columns: 1fr;
+    }
+    .dashboard-grid,
+    .section-grid,
+    .coach-grid {
+        grid-template-columns: 1fr;
+    }
+    .sidebar {
+        min-height: auto;
+    }
+}
+
+@media (max-width: 720px) {
+    .sidebar {
+        display: none;
+    }
+    .topbar {
+        flex-wrap: wrap;
+    }
+}
+

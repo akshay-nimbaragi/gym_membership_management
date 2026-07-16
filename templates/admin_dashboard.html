@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard | GymPro{% endblock %}
+{% block content %}
+<div class="dashboard-grid">
+    <div class="card metric-card">
+        <h3>Total members</h3>
+        <strong>{{ total_members }}</strong>
+    </div>
+    <div class="card metric-card">
+        <h3>Pending approvals</h3>
+        <strong>{{ pending_requests }}</strong>
+    </div>
+    <div class="card metric-card">
+        <h3>Revenue</h3>
+        <strong>${{ '%.2f'|format(revenue) }}</strong>
+    </div>
+</div>
+
+<div class="section-box" style="margin-top: 1.5rem;">
+    <h2>Gym management</h2>
+    <p>Use the left menu to manage plans, coaches, and members for your gym.</p>
+    <a class="button" href="{{ url_for('admin_plans') }}">Manage Plans</a>
+    <a class="button" href="{{ url_for('admin_coaches') }}">Manage Coaches</a>
+</div>
+{% endblock %}
